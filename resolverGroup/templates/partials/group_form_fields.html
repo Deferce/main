@@ -153,7 +153,7 @@
         <input
             name="slack_groups"
             value="{{ group.slack_groups if form_mode == 'edit' else '' }}"
-            placeholder="e.g. @sportsbook-core"
+            placeholder="e.g. @demo-alpha-operations"
         >
     </div>
 
@@ -165,7 +165,7 @@
         <input
             name="slack_channels"
             value="{{ group.slack_channels if form_mode == 'edit' else '' }}"
-            placeholder="#it-sportsbook | https://coolbet.slack.com/archives/C1B9F1ADN"
+            placeholder="#demo-alpha | https://example.slack.com/archives/DEMO01"
         >
 
         <small class="field-help">
@@ -248,7 +248,7 @@
             name="conf_url"
             type="url"
             value="{{ group.conf_url if form_mode == 'edit' else '' }}"
-            placeholder="https://gan-tech.atlassian.net/wiki/..."
+            placeholder="https://example.com/space"
         >
     </div>
 

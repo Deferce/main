@@ -1,3 +1,7 @@
+# Public demo build
+
+> This copy uses synthetic resolver groups, people, Slack channels, services and links. It does not contain the real resolver ownership dataset.
+
 # ISM Resolver Groups
 
 A Flask-based internal dashboard for resolver ownership and escalation information.

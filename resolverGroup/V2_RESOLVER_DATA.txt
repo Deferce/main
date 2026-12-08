@@ -1,0 +1,382 @@
+# PUBLIC DEMO DATA
+# All names, teams, channels, services and responsibilities below are fictional.
+
+[V2] Alpha Operations
+Team: Operations
+Primary: Demo Lead 01 | Operations Lead
+Secondary: Demo Engineer 01 | Senior Operations Engineer
+Additional contacts: Demo Analyst 01 | Support Analyst, Demo Specialist 01 | Technical Specialist
+Slack groups: @demo-alpha-operations
+Slack channels: #demo-alpha | https://example.slack.com/archives/DEMO01
+Services:
+- alpha-api
+- alpha-worker
+- alpha-monitor
+Responsibilities:
+- Handle demo operations incidents
+- Investigate technical issues
+- Coordinate escalations and follow-up
+Notes: Demo Notes | https://example.com/notes
+Runbook: Demo Runbook | https://example.com/runbook
+Space: https://example.com/space
+
+[V2] Beacon Support
+Team: Support
+Primary: Demo Lead 02 | Support Lead
+Secondary: Demo Engineer 02 | Senior Support Engineer
+Additional contacts: Demo Analyst 02 | Support Analyst, Demo Specialist 02 | Technical Specialist
+Slack groups: @demo-beacon-support
+Slack channels: #demo-beacon | https://example.slack.com/archives/DEMO02
+Services:
+- beacon-api
+- beacon-worker
+- beacon-monitor
+Responsibilities:
+- Handle demo support incidents
+- Investigate technical issues
+- Coordinate escalations and follow-up
+Notes: Demo Notes | https://example.com/notes
+Runbook: Demo Runbook | https://example.com/runbook
+Space: https://example.com/space
+
+[V2] Cedar Platform
+Team: Platform
+Primary: Demo Lead 03 | Platform Lead
+Secondary: Demo Engineer 03 | Senior Platform Engineer
+Additional contacts: Demo Analyst 03 | Support Analyst, Demo Specialist 03 | Technical Specialist
+Slack groups: @demo-cedar-platform
+Slack channels: #demo-cedar | https://example.slack.com/archives/DEMO03
+Services:
+- cedar-api
+- cedar-worker
+- cedar-monitor
+Responsibilities:
+- Handle demo platform incidents
+- Investigate technical issues
+- Coordinate escalations and follow-up
+Notes: Demo Notes | https://example.com/notes
+Runbook: Demo Runbook | https://example.com/runbook
+Space: https://example.com/space
+
+[V2] Delta Security
+Team: Security
+Primary: Demo Lead 04 | Security Lead
+Secondary: Demo Engineer 04 | Senior Security Engineer
+Additional contacts: Demo Analyst 04 | Support Analyst, Demo Specialist 04 | Technical Specialist
+Slack groups: @demo-delta-security
+Slack channels: #demo-delta | https://example.slack.com/archives/DEMO04
+Services:
+- delta-api
+- delta-worker
+- delta-monitor
+Responsibilities:
+- Handle demo security incidents
+- Investigate technical issues
+- Coordinate escalations and follow-up
+Notes: Demo Notes | https://example.com/notes
+Runbook: Demo Runbook | https://example.com/runbook
+Space: https://example.com/space
+
+[V2] Echo Infrastructure
+Team: Infrastructure
+Primary: Demo Lead 05 | Infrastructure Lead
+Secondary: Demo Engineer 05 | Senior Infrastructure Engineer
+Additional contacts: Demo Analyst 05 | Support Analyst, Demo Specialist 05 | Technical Specialist
+Slack groups: @demo-echo-infrastructure
+Slack channels: #demo-echo | https://example.slack.com/archives/DEMO05
+Services:
+- echo-api
+- echo-worker
+- echo-monitor
+Responsibilities:
+- Handle demo infrastructure incidents
+- Investigate technical issues
+- Coordinate escalations and follow-up
+Notes: Demo Notes | https://example.com/notes
+Runbook: Demo Runbook | https://example.com/runbook
+Space: https://example.com/space
+
+[V2] Falcon Automation
+Team: DevOps
+Primary: Demo Lead 06 | DevOps Lead
+Secondary: Demo Engineer 06 | Senior DevOps Engineer
+Additional contacts: Demo Analyst 06 | Support Analyst, Demo Specialist 06 | Technical Specialist
+Slack groups: @demo-falcon-automation
+Slack channels: #demo-falcon | https://example.slack.com/archives/DEMO06
+Services:
+- falcon-api
+- falcon-worker
+- falcon-monitor
+Responsibilities:
+- Handle demo devops incidents
+- Investigate technical issues
+- Coordinate escalations and follow-up
+Notes: Demo Notes | https://example.com/notes
+Runbook: Demo Runbook | https://example.com/runbook
+Space: https://example.com/space
+
+[V2] Galaxy Database
+Team: Database
+Primary: Demo Lead 07 | Database Lead
+Secondary: Demo Engineer 07 | Senior Database Engineer
+Additional contacts: Demo Analyst 07 | Support Analyst, Demo Specialist 07 | Technical Specialist
+Slack groups: @demo-galaxy-database
+Slack channels: #demo-galaxy | https://example.slack.com/archives/DEMO07
+Services:
+- galaxy-api
+- galaxy-worker
+- galaxy-monitor
+Responsibilities:
+- Handle demo database incidents
+- Investigate technical issues
+- Coordinate escalations and follow-up
+Notes: Demo Notes | https://example.com/notes
+Runbook: Demo Runbook | https://example.com/runbook
+Space: https://example.com/space
+
+[V2] Harbor Data
+Team: Data
+Primary: Demo Lead 08 | Data Lead
+Secondary: Demo Engineer 08 | Senior Data Engineer
+Additional contacts: Demo Analyst 08 | Support Analyst, Demo Specialist 08 | Technical Specialist
+Slack groups: @demo-harbor-data
+Slack channels: #demo-harbor | https://example.slack.com/archives/DEMO08
+Services:
+- harbor-api
+- harbor-worker
+- harbor-monitor
+Responsibilities:
+- Handle demo data incidents
+- Investigate technical issues
+- Coordinate escalations and follow-up
+Notes: Demo Notes | https://example.com/notes
+Runbook: Demo Runbook | https://example.com/runbook
+Space: https://example.com/space
+
+[V2] Indigo Reporting
+Team: Reporting
+Primary: Demo Lead 09 | Reporting Lead
+Secondary: Demo Engineer 09 | Senior Reporting Engineer
+Additional contacts: Demo Analyst 09 | Support Analyst, Demo Specialist 09 | Technical Specialist
+Slack groups: @demo-indigo-reporting
+Slack channels: #demo-indigo | https://example.slack.com/archives/DEMO09
+Services:
+- indigo-api
+- indigo-worker
+- indigo-monitor
+Responsibilities:
+- Handle demo reporting incidents
+- Investigate technical issues
+- Coordinate escalations and follow-up
+Notes: Demo Notes | https://example.com/notes
+Runbook: Demo Runbook | https://example.com/runbook
+Space: https://example.com/space
+
+[V2] Jupiter Payments
+Team: Payments
+Primary: Demo Lead 10 | Payments Lead
+Secondary: Demo Engineer 10 | Senior Payments Engineer
+Additional contacts: Demo Analyst 10 | Support Analyst, Demo Specialist 10 | Technical Specialist
+Slack groups: @demo-jupiter-payments
+Slack channels: #demo-jupiter | https://example.slack.com/archives/DEMO10
+Services:
+- jupiter-api
+- jupiter-worker
+- jupiter-monitor
+Responsibilities:
+- Handle demo payments incidents
+- Investigate technical issues
+- Coordinate escalations and follow-up
+Notes: Demo Notes | https://example.com/notes
+Runbook: Demo Runbook | https://example.com/runbook
+Space: https://example.com/space
+
+[V2] Keystone Services
+Team: Services
+Primary: Demo Lead 11 | Services Lead
+Secondary: Demo Engineer 11 | Senior Services Engineer
+Additional contacts: Demo Analyst 11 | Support Analyst, Demo Specialist 11 | Technical Specialist
+Slack groups: @demo-keystone-services
+Slack channels: #demo-keystone | https://example.slack.com/archives/DEMO11
+Services:
+- keystone-api
+- keystone-worker
+- keystone-monitor
+Responsibilities:
+- Handle demo services incidents
+- Investigate technical issues
+- Coordinate escalations and follow-up
+Notes: Demo Notes | https://example.com/notes
+Runbook: Demo Runbook | https://example.com/runbook
+Space: https://example.com/space
+
+[V2] Lunar Marketing
+Team: Marketing
+Primary: Demo Lead 12 | Marketing Lead
+Secondary: Demo Engineer 12 | Senior Marketing Engineer
+Additional contacts: Demo Analyst 12 | Support Analyst, Demo Specialist 12 | Technical Specialist
+Slack groups: @demo-lunar-marketing
+Slack channels: #demo-lunar | https://example.slack.com/archives/DEMO12
+Services:
+- lunar-api
+- lunar-worker
+- lunar-monitor
+Responsibilities:
+- Handle demo marketing incidents
+- Investigate technical issues
+- Coordinate escalations and follow-up
+Notes: Demo Notes | https://example.com/notes
+Runbook: Demo Runbook | https://example.com/runbook
+Space: https://example.com/space
+
+[V2] Metro Mobile
+Team: Mobile
+Primary: Demo Lead 13 | Mobile Lead
+Secondary: Demo Engineer 13 | Senior Mobile Engineer
+Additional contacts: Demo Analyst 13 | Support Analyst, Demo Specialist 13 | Technical Specialist
+Slack groups: @demo-metro-mobile
+Slack channels: #demo-metro | https://example.slack.com/archives/DEMO13
+Services:
+- metro-api
+- metro-worker
+- metro-monitor
+Responsibilities:
+- Handle demo mobile incidents
+- Investigate technical issues
+- Coordinate escalations and follow-up
+Notes: Demo Notes | https://example.com/notes
+Runbook: Demo Runbook | https://example.com/runbook
+Space: https://example.com/space
+
+[V2] Nova Applications
+Team: Applications
+Primary: Demo Lead 14 | Applications Lead
+Secondary: Demo Engineer 14 | Senior Applications Engineer
+Additional contacts: Demo Analyst 14 | Support Analyst, Demo Specialist 14 | Technical Specialist
+Slack groups: @demo-nova-applications
+Slack channels: #demo-nova | https://example.slack.com/archives/DEMO14
+Services:
+- nova-api
+- nova-worker
+- nova-monitor
+Responsibilities:
+- Handle demo applications incidents
+- Investigate technical issues
+- Coordinate escalations and follow-up
+Notes: Demo Notes | https://example.com/notes
+Runbook: Demo Runbook | https://example.com/runbook
+Space: https://example.com/space
+
+[V2] Orion Content
+Team: Content
+Primary: Demo Lead 15 | Content Lead
+Secondary: Demo Engineer 15 | Senior Content Engineer
+Additional contacts: Demo Analyst 15 | Support Analyst, Demo Specialist 15 | Technical Specialist
+Slack groups: @demo-orion-content
+Slack channels: #demo-orion | https://example.slack.com/archives/DEMO15
+Services:
+- orion-api
+- orion-worker
+- orion-monitor
+Responsibilities:
+- Handle demo content incidents
+- Investigate technical issues
+- Coordinate escalations and follow-up
+Notes: Demo Notes | https://example.com/notes
+Runbook: Demo Runbook | https://example.com/runbook
+Space: https://example.com/space
+
+[V2] Pulse Integrations
+Team: Integrations
+Primary: Demo Lead 16 | Integrations Lead
+Secondary: Demo Engineer 16 | Senior Integrations Engineer
+Additional contacts: Demo Analyst 16 | Support Analyst, Demo Specialist 16 | Technical Specialist
+Slack groups: @demo-pulse-integrations
+Slack channels: #demo-pulse | https://example.slack.com/archives/DEMO16
+Services:
+- pulse-api
+- pulse-worker
+- pulse-monitor
+Responsibilities:
+- Handle demo integrations incidents
+- Investigate technical issues
+- Coordinate escalations and follow-up
+Notes: Demo Notes | https://example.com/notes
+Runbook: Demo Runbook | https://example.com/runbook
+Space: https://example.com/space
+
+[V2] Quartz Engineering
+Team: Engineering
+Primary: Demo Lead 17 | Engineering Lead
+Secondary: Demo Engineer 17 | Senior Engineering Engineer
+Additional contacts: Demo Analyst 17 | Support Analyst, Demo Specialist 17 | Technical Specialist
+Slack groups: @demo-quartz-engineering
+Slack channels: #demo-quartz | https://example.slack.com/archives/DEMO17
+Services:
+- quartz-api
+- quartz-worker
+- quartz-monitor
+Responsibilities:
+- Handle demo engineering incidents
+- Investigate technical issues
+- Coordinate escalations and follow-up
+Notes: Demo Notes | https://example.com/notes
+Runbook: Demo Runbook | https://example.com/runbook
+Space: https://example.com/space
+
+[V2] River Frontend
+Team: Frontend
+Primary: Demo Lead 18 | Frontend Lead
+Secondary: Demo Engineer 18 | Senior Frontend Engineer
+Additional contacts: Demo Analyst 18 | Support Analyst, Demo Specialist 18 | Technical Specialist
+Slack groups: @demo-river-frontend
+Slack channels: #demo-river | https://example.slack.com/archives/DEMO18
+Services:
+- river-api
+- river-worker
+- river-monitor
+Responsibilities:
+- Handle demo frontend incidents
+- Investigate technical issues
+- Coordinate escalations and follow-up
+Notes: Demo Notes | https://example.com/notes
+Runbook: Demo Runbook | https://example.com/runbook
+Space: https://example.com/space
+
+[V2] Summit CRM
+Team: CRM
+Primary: Demo Lead 19 | CRM Lead
+Secondary: Demo Engineer 19 | Senior CRM Engineer
+Additional contacts: Demo Analyst 19 | Support Analyst, Demo Specialist 19 | Technical Specialist
+Slack groups: @demo-summit-crm
+Slack channels: #demo-summit | https://example.slack.com/archives/DEMO19
+Services:
+- summit-api
+- summit-worker
+- summit-monitor
+Responsibilities:
+- Handle demo crm incidents
+- Investigate technical issues
+- Coordinate escalations and follow-up
+Notes: Demo Notes | https://example.com/notes
+Runbook: Demo Runbook | https://example.com/runbook
+Space: https://example.com/space
+
+[V2] Vertex Analytics
+Team: Analytics
+Primary: Demo Lead 20 | Analytics Lead
+Secondary: Demo Engineer 20 | Senior Analytics Engineer
+Additional contacts: Demo Analyst 20 | Support Analyst, Demo Specialist 20 | Technical Specialist
+Slack groups: @demo-vertex-analytics
+Slack channels: #demo-vertex | https://example.slack.com/archives/DEMO20
+Services:
+- vertex-api
+- vertex-worker
+- vertex-monitor
+Responsibilities:
+- Handle demo analytics incidents
+- Investigate technical issues
+- Coordinate escalations and follow-up
+Notes: Demo Notes | https://example.com/notes
+Runbook: Demo Runbook | https://example.com/runbook
+Space: https://example.com/space

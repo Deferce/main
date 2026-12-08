@@ -43,10 +43,10 @@ class ResolverGroupAppTestCase(unittest.TestCase):
     # Search is important for this tool, so check both a normal resolver and
     # later a service name which only exists in the Services field.
     def test_search_filter(self):
-        response = self.client.get("/?q=Sportsbook")
+        response = self.client.get("/?q=Alpha")
         self.assertEqual(response.status_code, 200)
-        self.assertIn(b"Sportsbook", response.data)
-        self.assertNotIn(b"Android RMG", response.data)
+        self.assertIn(b"Alpha Operations", response.data)
+        self.assertNotIn(b"Real Internal Resolver", response.data)
 
     # Seed guard: this dashboard intentionally starts with the 20 V2 groups only.
     def test_only_v2_seed_groups_exist(self):
@@ -59,16 +59,16 @@ class ResolverGroupAppTestCase(unittest.TestCase):
 
     def test_seeded_services_are_available(self):
         with app.app_context():
-            dba = ResolverGroup.query.filter_by(name="DBA").one()
-            payments = ResolverGroup.query.filter_by(name="Payments").one()
+            database = ResolverGroup.query.filter_by(name="Galaxy Database").one()
+            payments = ResolverGroup.query.filter_by(name="Jupiter Payments").one()
 
-            self.assertIn("PostgreSQL", dba.services_list)
-            self.assertIn("payments2", payments.services_list)
+            self.assertIn("galaxy-api", database.services_list)
+            self.assertIn("jupiter-api", payments.services_list)
 
     def test_search_includes_services(self):
-        response = self.client.get("/?q=payments2")
+        response = self.client.get("/?q=jupiter-api")
         self.assertEqual(response.status_code, 200)
-        self.assertIn(b"Payments", response.data)
+        self.assertIn(b"Jupiter Payments", response.data)
 
     # One end-to-end CRUD test catches broken form names/routes fairly quickly.
     def test_create_update_delete_flow(self):
