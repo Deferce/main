@@ -1,0 +1,243 @@
+<!-- One resolver row/card. Keep cells in the same order as index.html header.
+     This file also contains the Edit modal for this specific resolver. -->
+<article class="resolver-grid resolver-row glass-panel coolbet-outline" id="resolver-{{ group.id }}">
+    <!-- Resolver identity: badges, title and short ownership description. -->
+    <div class="resolver-info cell" data-label="Resolver Group">
+        <div class="resolver-badges">
+            <span class="badge badge-version">{{ group.version }}</span>
+            <span class="badge badge-team">{{ group.team }}</span>
+        </div>
+
+        <h2>{{ group.name }}</h2>
+        <p>{{ group.description or 'No description provided.' }}</p>
+    </div>
+
+    <!-- Primary/secondary are seperate so the hierarchy is obvious at a glance. -->
+    <div class="cell assignees" data-label="Assignees">
+        {% if group.primary_name %}
+            <div class="person-card">
+                <span class="person-rank">Primary</span>
+
+                <div class="person-row">
+                    <span class="person-avatar">{{ group.primary_name[:1]|upper }}</span>
+
+                    <span>
+                        <strong>{{ group.primary_name }}</strong>
+                        <small>{{ group.primary_role or 'Role not specified' }}</small>
+                    </span>
+                </div>
+            </div>
+        {% endif %}
+
+        {% if group.secondary_name %}
+            <div class="person-card">
+                <span class="person-rank secondary">Secondary</span>
+
+                <div class="person-row">
+                    <span class="person-avatar">{{ group.secondary_name[:1]|upper }}</span>
+
+                    <span>
+                        <strong>{{ group.secondary_name }}</strong>
+                        <small>{{ group.secondary_role or 'Role not specified' }}</small>
+                    </span>
+                </div>
+            </div>
+        {% endif %}
+
+        {% if not group.primary_name and not group.secondary_name %}
+            <span class="muted">—</span>
+        {% endif %}
+    </div>
+
+    <!-- Parsed by Python from the Name | Role strings saved in DB. -->
+    <div class="cell" data-label="Additional Contacts">
+        {% if group.additional_contact_details %}
+            <div class="additional-contact-list">
+                {% for contact in group.additional_contact_details %}
+                    <div class="additional-contact">
+                        <strong>{{ contact.name }}</strong>
+                        <small>{{ contact.role }}</small>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <span class="muted">—</span>
+        {% endif %}
+    </div>
+
+    <!-- Slack groups are plain chips, channels below may also be clickable. -->
+    <div class="cell" data-label="Slack Groups">
+        {% if group.slack_groups_list %}
+            <div class="chip-list">
+                {% for item in group.slack_groups_list %}
+                    <span class="chip chip-slack">{{ item }}</span>
+                {% endfor %}
+            </div>
+        {% else %}
+            <span class="muted">—</span>
+        {% endif %}
+    </div>
+
+    <div class="cell" data-label="Slack Channels">
+        {% if group.slack_channel_links %}
+            <div class="chip-list">
+                {% for channel in group.slack_channel_links %}
+                    {% if channel.url %}
+                        <a
+                            class="chip chip-slack slack-channel-link"
+                            href="{{ channel.url }}"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            title="Open {{ channel.label }} in Slack"
+                        >
+                            {{ channel.label }}
+                        </a>
+                    {% else %}
+                        <span class="chip chip-slack">{{ channel.label }}</span>
+                    {% endif %}
+                {% endfor %}
+            </div>
+        {% else %}
+            <span class="muted">—</span>
+        {% endif %}
+    </div>
+
+    <!-- Orange list: technical services/components owned by this resolver. -->
+    <div class="cell services" data-label="Services">
+        {% if group.services_list %}
+            <ul>
+                {% for item in group.services_list %}
+                    <li>{{ item }}</li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <span class="muted">—</span>
+        {% endif %}
+    </div>
+
+    <!-- Green list: what kind of issues/questions this resolver should own. -->
+    <div class="cell responsibilities" data-label="Responsibilities">
+        {% if group.responsibilities_list %}
+            <ul>
+                {% for item in group.responsibilities_list %}
+                    <li>{{ item }}</li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <span class="muted">—</span>
+        {% endif %}
+    </div>
+
+    <!-- Resource labels hide long URLs but still open the real destination. -->
+    <div class="cell resources" data-label="Resources">
+        {% for note in group.notes_links %}
+            <a
+                href="{{ note.url }}"
+                target="_blank"
+                rel="noopener noreferrer"
+                title="Open {{ note.label }}"
+            >
+                {{ note.label }}
+            </a>
+        {% endfor %}
+
+        {% for runbook in group.runbook_links %}
+            <a
+                href="{{ runbook.url }}"
+                target="_blank"
+                rel="noopener noreferrer"
+                title="Open {{ runbook.label }}"
+            >
+                {{ runbook.label }}
+            </a>
+        {% endfor %}
+
+        {% if group.conf_url %}
+            <a
+                href="{{ group.conf_url }}"
+                target="_blank"
+                rel="noopener noreferrer"
+                title="Open Space"
+            >
+                Space
+            </a>
+        {% endif %}
+
+        {% if not group.notes_links and not group.runbook_links and not group.conf_url %}
+            <span class="muted">—</span>
+        {% endif %}
+    </div>
+
+    <!-- Pencil opens this rows modal, X submits the delete form after confirm. -->
+    <div class="cell row-actions" data-label="Actions">
+        <button
+            class="icon-button"
+            type="button"
+            data-open-modal="edit-modal-{{ group.id }}"
+            aria-label="Edit {{ group.name }}"
+        >
+            ✎
+        </button>
+
+        <form
+            method="post"
+            action="{{ url_for('delete_group', group_id=group.id) }}"
+            data-confirm="Delete {{ group.name }}?"
+        >
+            <button
+                class="icon-button danger"
+                type="submit"
+                aria-label="Delete {{ group.name }}"
+            >
+                ×
+            </button>
+        </form>
+    </div>
+</article>
+
+
+<!-- Every row has an edit modal with a unique id, opened by the pencil button. -->
+<dialog class="modal" id="edit-modal-{{ group.id }}">
+    <form
+        class="modal-card glass-panel coolbet-outline"
+        method="post"
+        action="{{ url_for('update_group', group_id=group.id) }}"
+    >
+        <div class="modal-header">
+            <div>
+                <p class="eyebrow">Edit entry</p>
+                <h2>{{ group.name }}</h2>
+            </div>
+
+            <button
+                class="icon-button"
+                type="button"
+                data-close-modal
+                aria-label="Close"
+            >
+                ×
+            </button>
+        </div>
+
+        <!-- Same fields as Create, but edit mode fills values from this group. -->
+        {% set form_mode = 'edit' %}
+        {% include "partials/group_form_fields.html" %}
+
+        <div class="modal-actions">
+            <button
+                class="button button-ghost"
+                type="button"
+                data-close-modal
+            >
+                Cancel
+            </button>
+
+            <button
+                class="button button-primary"
+                type="submit"
+            >
+                Save Changes
+            </button>
+        </div>
+    </form>
+</dialog>

@@ -1,0 +1,255 @@
+<!-- Shared form fields for both Create and Edit resolver modals.
+     form_mode controls the small differences, mainly required fields/version. -->
+<div class="form-grid">
+
+    <!-- Resolver Group Name -->
+    <div class="field field-span-2">
+        <label>Name *</label>
+
+        <input
+            name="name"
+            required
+            maxlength="120"
+            value="{{ group.name if form_mode == 'edit' else '' }}"
+            placeholder="e.g. V2 DevOps"
+        >
+    </div>
+
+
+    <!-- Version: edit shows it read-only, create silently posts V2. -->
+    {% if form_mode == 'edit' %}
+
+        <div class="field">
+            <label>Version</label>
+
+            <input
+                type="text"
+                value="{{ group.version }}"
+                readonly
+            >
+
+            <input
+                type="hidden"
+                name="version"
+                value="{{ group.version }}"
+            >
+        </div>
+
+    {% else %}
+
+        <!-- Newly created Resolver Groups are always V2 -->
+        <input
+            type="hidden"
+            name="version"
+            value="V2"
+        >
+
+    {% endif %}
+
+
+    <!-- Team -->
+    <div class="field">
+        <label>
+            Team{% if form_mode == 'create' %} *{% endif %}
+        </label>
+
+        <input
+            name="team"
+            maxlength="120"
+            {% if form_mode == 'create' %}required{% endif %}
+            value="{{ group.team if form_mode == 'edit' else '' }}"
+            placeholder="e.g. Infrastructure"
+        >
+    </div>
+
+
+    <!-- Description -->
+    <div class="field field-span-2">
+        <label>Description</label>
+
+        <input
+            name="description"
+            maxlength="255"
+            value="{{ group.description if form_mode == 'edit' else '' }}"
+            placeholder="Short description of ownership"
+        >
+    </div>
+
+
+    <!-- Primary Assignee -->
+    <div class="field">
+        <label>
+            Primary assignee{% if form_mode == 'create' %} *{% endif %}
+        </label>
+
+        <input
+            name="primary_name"
+            {% if form_mode == 'create' %}required{% endif %}
+            value="{{ group.primary_name if form_mode == 'edit' else '' }}"
+            placeholder="Name"
+        >
+    </div>
+
+
+    <!-- Primary Role -->
+    <div class="field">
+        <label>
+            Primary role{% if form_mode == 'create' %} *{% endif %}
+        </label>
+
+        <input
+            name="primary_role"
+            {% if form_mode == 'create' %}required{% endif %}
+            value="{{ group.primary_role if form_mode == 'edit' else '' }}"
+            placeholder="Role"
+        >
+    </div>
+
+
+    <!-- Secondary Assignee -->
+    <div class="field">
+        <label>Secondary assignee</label>
+
+        <input
+            name="secondary_name"
+            value="{{ group.secondary_name if form_mode == 'edit' else '' }}"
+            placeholder="Name"
+        >
+    </div>
+
+
+    <!-- Secondary Role -->
+    <div class="field">
+        <label>Secondary role</label>
+
+        <input
+            name="secondary_role"
+            value="{{ group.secondary_role if form_mode == 'edit' else '' }}"
+            placeholder="Role"
+        >
+    </div>
+
+
+    <!-- Additional contacts stay in one DB field using Name | Role format. -->
+    <div class="field field-span-2">
+        <label>Additional contacts</label>
+
+        <input
+            name="additional_contacts"
+            value="{{ group.additional_contacts if form_mode == 'edit' else '' }}"
+            placeholder="Use Name | Role"
+        >
+
+        <small class="field-help">
+            Use Name | Role. Separate multiple contacts with commas.
+        </small>
+    </div>
+
+
+    <!-- Slack Groups -->
+    <div class="field">
+        <label>Slack groups</label>
+
+        <input
+            name="slack_groups"
+            value="{{ group.slack_groups if form_mode == 'edit' else '' }}"
+            placeholder="e.g. @sportsbook-core"
+        >
+    </div>
+
+
+    <!-- Channel can be just a name or name | URL, backend accepts both. -->
+    <div class="field">
+        <label>Slack channels</label>
+
+        <input
+            name="slack_channels"
+            value="{{ group.slack_channels if form_mode == 'edit' else '' }}"
+            placeholder="#it-sportsbook | https://coolbet.slack.com/archives/C1B9F1ADN"
+        >
+
+        <small class="field-help">
+            Use #channel-name | Slack URL. Separate multiple channels with commas.
+        </small>
+    </div>
+
+
+    <!-- One line becomes one orange > item in the resolver card. -->
+    <div class="field field-span-2">
+        <label>Services</label>
+
+        <textarea
+            name="services"
+            rows="5"
+            placeholder="One service per line"
+        >{{ group.services if form_mode == 'edit' else '' }}</textarea>
+
+        <small class="field-help">
+            Add one service per line.
+        </small>
+    </div>
+
+
+    <!-- Same one-item-per-line idea, displayed with the green > styling. -->
+    <div class="field field-span-2">
+        <label>
+            Responsibilities{% if form_mode == 'create' %} *{% endif %}
+        </label>
+
+        <textarea
+            name="responsibilities"
+            rows="6"
+            {% if form_mode == 'create' %}required{% endif %}
+            placeholder="One responsibility per line"
+        >{{ group.responsibilities if form_mode == 'edit' else '' }}</textarea>
+    </div>
+
+
+    <!-- Notes + Runbooks use a readable label before the real URL. -->
+    <!-- Notes Links -->
+    <div class="field">
+        <label>Notes</label>
+
+        <textarea
+            class="resource-url-list"
+            name="notes_url"
+            rows="3"
+            placeholder="Notes | https://..."
+        >{{ group.notes_url if form_mode == 'edit' else '' }}</textarea>
+
+        <small class="field-help">
+            Use Description | URL. Add one Notes link per line.
+        </small>
+    </div>
+
+
+    <!-- Runbook Links -->
+    <div class="field">
+        <label>Runbook</label>
+
+        <textarea
+            class="resource-url-list"
+            name="runbook_url"
+            rows="3"
+            placeholder="Runbooks | https://..."
+        >{{ group.runbook_url if form_mode == 'edit' else '' }}</textarea>
+
+        <small class="field-help">
+            Use Runbooks | URL. Add one Runbook link per line.
+        </small>
+    </div>
+
+
+    <!-- Space only needs one link, unlike Notes/Runbooks above. -->
+    <div class="field field-span-2">
+        <label>Space URL</label>
+
+        <input
+            name="conf_url"
+            type="url"
+            value="{{ group.conf_url if form_mode == 'edit' else '' }}"
+            placeholder="https://gan-tech.atlassian.net/wiki/..."
+        >
+    </div>
+
+</div>

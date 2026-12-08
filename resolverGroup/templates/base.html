@@ -1,0 +1,61 @@
+<!-- Base template used by the dashboard pages.
+     It owns the shared header, flash messages and loads the main CSS/JS files. -->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <title>{% block title %}ISM{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}">
+</head>
+<body>
+  <!-- Decorative background glows only, they dont contain any page content. -->
+  <div class="ambient ambient-a"></div>
+  <div class="ambient ambient-b"></div>
+
+  <div class="app-shell">
+    <!-- Header stays the same on every page, search submits back to index. -->
+    <header class="app-header glass-panel coolbet-outline">
+      <a class="brand" href="{{ url_for('index') }}" aria-label="ISM Resolver Groups home">
+        <span class="brand-gan">GAN</span>
+        <span class="brand-divider" aria-hidden="true"></span>
+        <span class="brand-coolbet">COOLBET</span>
+        <span class="brand-divider" aria-hidden="true"></span>
+        <span class="brand-sega">SEGA</span>
+      </a>
+
+      <!-- GET search keeps the query shareable/bookmarkable before JS cleans it. -->
+      <form class="global-search" action="{{ url_for('index') }}" method="get" role="search">
+        <input type="search" name="q" value="{{ filters.q if filters is defined else '' }}" placeholder="Search resolver groups, people, channels..." aria-label="Search">
+      </form>
+
+      <!-- Logos are visual branding only, kept seperate from the text brand. -->
+      <div class="header-logos">
+        <img class="header-logo header-logo-gan" src="{{ url_for('static', filename='logos/gan-logo.png') }}" alt="GAN">
+        <span class="header-logo-divider" aria-hidden="true"></span>
+        <img class="header-logo header-logo-coolbet" src="{{ url_for('static', filename='logos/coolbet-logo.png') }}" alt="Coolbet">
+        <span class="header-logo-divider" aria-hidden="true"></span>
+        <img class="header-logo header-logo-sega" src="{{ url_for('static', filename='logos/sega-sammy-logo.png') }}" alt="SEGA Sammy">
+      </div>
+    </header>
+
+    <main class="app-content">
+      <!-- Flask puts success/error messages here after create, edit or delete. -->
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          <div class="flash-stack">
+            {% for category, message in messages %}
+              <div class="flash flash-{{ category }}">{{ message }}</div>
+            {% endfor %}
+          </div>
+        {% endif %}
+      {% endwith %}
+      <!-- Child templates (index.html for now) put the actual page here. -->
+      {% block content %}{% endblock %}
+    </main>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
+</body>
+</html>

@@ -1,0 +1,93 @@
+<!-- Main dashboard page. Shows the resolver list and the Add Resolver modal.
+     Each resolver row also brings its own Edit modal from resolver_row.html. -->
+{% extends "base.html" %}
+{% block title %}ISM - Resolver Groups{% endblock %}
+{% block content %}
+<!-- Page title + main action. Keeping Add at the top makes it easy to find. -->
+<section class="page-heading-row">
+  <div>
+    <p class="eyebrow gradient-hover">Incident & Service Management</p>
+    <h1 class="gradient-hover">Resolver Groups</h1>
+    <p class="page-subtitle gradient-hover">
+      Resolver ownership, escalation contacts, responsibilities and operational
+      resources.
+    </p>
+  </div>
+  <button
+    class="button button-primary"
+    type="button"
+    data-open-modal="create-modal"
+  >
+    <span aria-hidden="true">＋</span> Add Resolver Group
+  </button>
+</section>
+
+<!-- Only one stat for now, mostly gives quick context on how many groups we have. -->
+<section class="stats-grid" aria-label="Resolver group statistics">
+  <article class="stat-card glass-panel coolbet-outline">
+    <span class="stat-kicker">Total Of</span>
+    <strong>{{ stats.total }}</strong>
+    <span>Resolver Groups</span>
+  </article>
+</section>
+
+<!-- Header and rows share resolver-grid CSS, so column order must match here. -->
+<section class="resolver-section" aria-label="Resolver groups">
+  <div class="resolver-grid resolver-grid-header" aria-hidden="true">
+    <div>Resolver Group</div>
+    <div>Assignees</div>
+    <div>Additional Contacts</div>
+    <div>Slack Groups</div>
+    <div>Slack Channels</div>
+    <div>Services</div>
+    <div>Responsibilities</div>
+    <div>Resources</div>
+    <div></div>
+  </div>
+  <!-- Each loop iteration renders the row plus its own edit modal. -->
+  <div class="resolver-list">
+    {% for group in groups %}
+      {% include "partials/resolver_row.html" %}
+    {% else %}
+    <!-- Jinja for-loop else runs only when search/query returned no rows. -->
+    <div class="empty-state glass-panel">
+      <strong>No resolver groups found.</strong
+      ><span>Try changing your search or filters.</span>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- Create form. The same fields partial is also reused inside edit modals. -->
+<dialog class="modal" id="create-modal">
+  <form
+    class="modal-card glass-panel coolbet-outline"
+    method="post"
+    action="{{ url_for('create_group') }}"
+  >
+    <div class="modal-header">
+      <div>
+        <p class="eyebrow">New entry</p>
+        <h2>Add Resolver Group</h2>
+      </div>
+      <button
+        class="icon-button"
+        type="button"
+        data-close-modal
+        aria-label="Close"
+      >
+        ×
+      </button>
+    </div>
+    <!-- The shared fields partial checks this value for required/create logic. -->
+    {% set form_mode = 'create' %}
+    {% include "partials/group_form_fields.html" %}
+    <div class="modal-actions">
+      <button class="button button-ghost" type="button" data-close-modal>
+        Cancel
+      </button>
+      <button class="button button-primary" type="submit">Create Group</button>
+    </div>
+  </form>
+</dialog>
+{% endblock %}
